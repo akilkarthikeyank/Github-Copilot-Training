@@ -20,9 +20,10 @@ module.exports = defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: "npx http-server \"c:/Users/jkl1cob/Desktop/Automation/Github Copilot Training/vehicle-telemetry-dashboard\" -p 4173 -c-1 --silent",
+    command: "npx http-server . -p 4173 -c-1 --silent",
+    cwd: __dirname,
     url: "http://127.0.0.1:4173",
-    reuseExistingServer: false,
+    reuseExistingServer: !isCI,
     timeout: 30_000,
   },
 });
