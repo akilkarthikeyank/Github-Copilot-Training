@@ -30,3 +30,7 @@ Generated artifacts are stored under:
 
 - [vehicle-telemetry-dashboard/test-results](vehicle-telemetry-dashboard/test-results)
 - [vehicle-telemetry-dashboard/playwright-report/index.html](vehicle-telemetry-dashboard/playwright-report/index.html)
+
+## CI Trigger Note
+
+This line is a small documentation update used to trigger the GitHub Actions workflow.
