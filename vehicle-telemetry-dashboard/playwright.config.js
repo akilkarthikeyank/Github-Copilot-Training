@@ -1,6 +1,8 @@
 // @ts-check
 const { defineConfig } = require("@playwright/test");
 
+const isCI = Boolean(process.env.CI);
+
 module.exports = defineConfig({
   testDir: "./tests/e2e",
   outputDir: "test-results",
@@ -11,7 +13,7 @@ module.exports = defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4173",
     browserName: "chromium",
-    channel: "msedge",
+    ...(isCI ? {} : { channel: "msedge" }),
     headless: true,
     screenshot: "on",
     video: "on",
