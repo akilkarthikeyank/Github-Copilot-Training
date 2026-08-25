@@ -1,0 +1,116 @@
+/* Page skeleton: CSS Grid layout + responsive breakpoints */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr 340px;
+  grid-template-rows: 64px 1fr auto;
+  grid-template-areas:
+    "topbar topbar topbar"
+    "sidebar map detail"
+    "alerts alerts alerts";
+  height: 100vh;
+}
+
+.topbar {
+  grid-area: topbar;
+}
+
+.vehicle-list {
+  grid-area: sidebar;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.map-panel {
+  grid-area: map;
+  position: relative;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.detail-panel {
+  grid-area: detail;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+}
+
+.alert-log {
+  grid-area: alerts;
+  max-height: 220px;
+  overflow-y: auto;
+  border-top: 1px solid var(--border);
+}
+
+/* Tablet: collapse detail panel below map, keep sidebar */
+@media (max-width: 1200px) {
+  .app {
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 64px 1fr auto auto;
+    grid-template-areas:
+      "topbar topbar"
+      "sidebar map"
+      "detail detail"
+      "alerts alerts";
+  }
+
+  .map-panel {
+    min-height: 360px;
+  }
+}
+
+/* Mobile: single column stack */
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      "topbar"
+      "sidebar"
+      "map"
+      "detail"
+      "alerts";
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .vehicle-list {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: 96px;
+  }
+
+  .map-panel {
+    min-height: 300px;
+  }
+
+  .detail-panel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,22 @@
+# Node dependencies
+node_modules/
+vehicle-telemetry-dashboard/node_modules/
+
+# Playwright artifacts
+playwright-report/
+vehicle-telemetry-dashboard/playwright-report/
+test-results/
+vehicle-telemetry-dashboard/test-results/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local notes/assets not needed in code repo
+Notes/
